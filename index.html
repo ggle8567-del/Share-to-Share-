@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="description" content="Share to Share – 100 GB+ கோப்புகளை End-to-End Encrypted முறையில் நேரடியாக அனுப்புங்கள். கணக்கு தேவையில்லை.">
+<title>Share to Share – பாதுகாப்பான கோப்புப் பகிர்வு</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--tx:#e9edf8;--mu:#8f9bb8;--ln:rgba(255,255,255,.09);--gl:rgba(255,255,255,.045);--ac:#5b7cff;--ac2:#22d3ee;--ok:#34d399;--er:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,"Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 85% -5%,rgba(91,124,255,.22),transparent 60%),radial-gradient(700px 480px at 0% 30%,rgba(34,211,238,.10),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,14,26,.7);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+nav .w{display:flex;align-items:center;height:62px;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;flex:1}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center}
+.mark svg{width:17px;height:17px}
+nav .l{color:var(--mu);font-size:14px}nav .l:hover{color:var(--tx)}
+@media(max-width:700px){nav .l{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 20px;font:600 14px/1 inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--ac),#4a63e6);cursor:pointer;box-shadow:0 6px 20px rgba(91,124,255,.35);transition:.15s}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5}
+.btn.g{background:var(--gl);box-shadow:none;border:1px solid var(--ln)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 48px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:30px;padding:36px 0 28px}}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--gl);border-radius:99px;padding:6px 14px 6px 10px;font-size:13px;color:#c5cfee}
+.pill svg{width:15px;height:15px;color:var(--ok)}
+h1{font-size:clamp(30px,5.2vw,48px);line-height:1.2;margin:18px 0 14px;letter-spacing:-.5px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8ea4ff,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);font-size:17px;max-width:520px;margin:0 0 22px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
+.stats b{display:block;font-size:20px}.stats span{color:var(--mu);font-size:13px}
+.card{background:var(--gl);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--ln);box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);border-radius:22px;padding:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.05);border-radius:12px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:none;color:var(--mu);font:600 14px inherit;font-family:inherit;padding:10px;border-radius:9px;cursor:pointer}
+.seg button.on{background:rgba(255,255,255,.1);color:var(--tx)}
+.hide{display:none!important}
+.lab{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:center}
+.in{flex:1;min-width:0;background:rgba(0,0,0,.25);border:1px solid var(--ln);color:var(--tx);border-radius:11px;padding:11px 12px;font:13px inherit;font-family:ui-monospace,Menlo,Consolas,monospace}
+.in:focus{outline:2px solid rgba(91,124,255,.5)}
+.sm{border:1px solid var(--ln);background:var(--gl);color:var(--tx);border-radius:10px;padding:9px 13px;font:500 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.sm:hover{background:rgba(255,255,255,.09)}
+.st{font-size:13px;color:var(--mu);margin:10px 0 0;min-height:20px}.st.ok{color:var(--ok)}.st.er{color:var(--er)}
+.fp{font:12px ui-monospace,Menlo,monospace;color:var(--mu);margin-top:6px}
+.drop{border:1.5px dashed rgba(255,255,255,.2);border-radius:16px;text-align:center;padding:26px 12px;margin:16px 0 8px;cursor:pointer;transition:.15s}
+.drop:hover,.drop.on{border-color:var(--ac);background:rgba(91,124,255,.08)}
+.drop svg{width:30px;height:30px;color:#8ea4ff}.drop b{display:block;margin-top:6px;font-size:15px}.drop span{font-size:12.5px;color:var(--mu)}
+.f{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--ln)}
+.ext{width:40px;height:40px;border-radius:10px;background:rgba(91,124,255,.16);color:#9db0ff;display:grid;place-items:center;font:700 10.5px Inter,sans-serif;flex:none}
+.n{flex:1;min-width:0}.n div:first-child{font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m{font-size:12px;color:var(--mu)}
+.pb{height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .2s}
+.note{font-size:12px;color:#fbbf24;margin-top:10px}
+/*u*/.qr{width:fit-content;margin:14px auto 0;padding:10px;background:#fff;border-radius:14px;line-height:0}.qr canvas{display:none}
+section.s{padding:64px 0;border-top:1px solid var(--ln)}
+h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 8px;letter-spacing:-.3px}
+.sub{color:var(--mu);margin:0 0 30px;max-width:560px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.g3{grid-template-columns:1fr}}
+.g3 .card{padding:22px}.g3 h3{margin:12px 0 6px;font-size:16px}.g3 p{margin:0;color:var(--mu);font-size:14px}
+.num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-weight:700;font-size:15px}
+.ib{width:40px;height:40px;border-radius:11px;background:rgba(91,124,255,.16);display:grid;place-items:center;color:#9db0ff}.ib svg{width:20px;height:20px}
+details{border-bottom:1px solid var(--ln);padding:16px 0;max-width:720px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--mu)}details[open] summary::after{content:"–"}
+details p{color:var(--mu);margin:10px 0 0;font-size:14.5px}
+footer{border-top:1px solid var(--ln);padding:28px 0 40px;color:var(--mu);font-size:13px}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Share to Share</a>
+  <a class="l" href="#how">எப்படி</a><a class="l" href="#security">பாதுகாப்பு</a><a class="l" href="#faq">கேள்விகள்</a>
+  <button class="sm" id="lang" type="button">English</button>
+  <a class="btn" href="#app">தொடங்கு</a>
+</div></nav>
+
+<main class="w" id="top">
+<div class="note hide" id="warn" style="margin:18px 0 0;font-size:13.5px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);border-radius:12px;padding:12px 14px">இந்தப் பக்கம் கோப்பாகத் திறக்கப்பட்டுள்ளது. அனுப்பவும் பெறவும் https முகவரியில் (GitHub Pages / Netlify) திறக்க வேண்டும்.</div>
+<div class="hero">
+  <div>
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>End-to-End Encrypted · AES-256</span>
+    <h1>பெரிய கோப்புகளை <em>பாதுகாப்பாக</em>, நேரடியாக அனுப்புங்கள்</h1>
+    <p class="lead">வீடியோ, PDF, போட்டோ, ZIP என எந்த கோப்பும் – 100 GB அல்லது அதற்கு மேலும். கணக்கு வேண்டாம், பதிவேற்ற காத்திருப்பு வேண்டாம், சர்வரில் எதுவும் சேமிக்கப்படாது.</p>
+    <a class="btn" href="#app">கோப்பை அனுப்பு</a>
+    <div class="stats"><div><b>100 GB+</b><span>அளவு வரம்பு இல்லை</span></div><div><b>0 சேமிப்பு</b><span>சர்வரில் கோப்பு இல்லை</span></div><div><b>AES-256-GCM</b><span>சாதனத்திலேயே குறியாக்கம்</span></div></div>
+  </div>
+
+  <div class="card" id="app">
+    <div class="seg"><button class="on" data-tab="send">அனுப்பு</button><button data-tab="recv">பெறு</button></div>
+
+    <div id="pSend">
+      <div class="lab">பகிர்வு இணைப்பு (சாவியுடன்)</div>
+      <div class="row"><input class="in" id="link" readonly placeholder="உருவாக்குகிறது…"><button class="sm" id="copy">நகல்</button><button class="sm hide" id="share">பகிர்</button></div>
+      <div class="fp" id="fp"></div>
+      <div class="qr hide" id="qr"></div><div class="st hide" id="qrl" style="text-align:center;margin-top:8px">போனில் ஸ்கேன் செய்து பெறலாம்</div>
+      <div class="st" id="sst"></div>
+      <div class="drop" id="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b>கோப்புகளைச் சேர்க்கவும்</b><span>தேர்ந்தெடுக்கவும் அல்லது இழுத்து விடவும் · எந்த வகை, எந்த அளவு</span></div>
+      <input type="file" id="pick" multiple hidden>
+      <div id="flist"></div>
+      <div class="note">அனுப்பும் வரை இந்தப் பக்கத்தை மூடாதீர்கள். இணைப்பில் சாவி உள்ளது – நம்பகமானவர்களுக்கு மட்டும் பகிருங்கள்.</div>
+    </div>
+
+    <div id="pRecv" class="hide">
+      <div id="join">
+        <div class="lab">இணைப்பு அல்லது அணுகல் குறியீடு</div>
+        <div class="row"><input class="in" id="ci" placeholder="இணைப்பை ஒட்டவும்…" autocomplete="off" spellcheck="false"><button class="btn" id="conn">இணை</button></div>
+      </div>
+      <div class="st" id="rst"></div>
+      <div id="rbox" class="hide">
+        <div class="row" style="margin:12px 0 4px"><div class="lab" style="flex:1;margin:0">கிடைக்கும் கோப்புகள்</div><button class="sm" id="all">அனைத்தையும் பதிவிறக்கு</button></div>
+        <div class="fp" id="rfp"></div>
+        <div id="rlist"></div>
+        <div class="note hide" id="memnote">இந்த உலாவி நேரடியாக டிஸ்கில் சேமிக்காது; பெரிய கோப்புகள் நினைவகத்தில் சேரும். 100 GB வரை பெற கணினி/Android-இல் Chrome அல்லது Edge பயன்படுத்தவும்.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="s" id="how">
+  <h2>மூன்றே படிகள்</h2><p class="sub">பதிவு, பதிவேற்றம், காத்திருப்பு எதுவும் இல்லை.</p>
+  <div class="g3">
+    <div class="card"><div class="num">1</div><h3>கோப்புகளைச் சேர்க்கவும்</h3><p>உங்கள் சாதனத்திலிருந்து கோப்புகளைத் தேர்ந்தெடுக்கவும். ஒரு தனிப்பட்ட இணைப்பு உடனே உருவாகும்.</p></div>
+    <div class="card"><div class="num">2</div><h3>இணைப்பைப் பகிரவும்</h3><p>இணைப்பை பெறுபவருக்கு அனுப்புங்கள். அவர் திறந்தவுடன் நேரடி இணைப்பு அமையும்.</p></div>
+    <div class="card"><div class="num">3</div><h3>நேரடியாகப் பெறவும்</h3><p>கோப்பு உங்கள் சாதனத்திலிருந்து அவரது சாதனத்திற்கு நேராகச் செல்கிறது.</p></div>
+  </div>
+</section>
+
+<section class="s" id="security">
+  <h2>பாதுகாப்பு – வடிவமைப்பிலேயே</h2><p class="sub">கோப்பின் உள்ளடக்கம், பெயர், அளவு – அனைத்தும் குறியாக்கம் செய்யப்பட்டே செல்கின்றன.</p>
+  <div class="g3">
+    <div class="card"><div class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3>AES-256-GCM</h3><p>ஒவ்வொரு 64 KB துண்டும் அனுப்பும் முன் உங்கள் சாதனத்திலேயே குறியாக்கம் செய்யப்படுகிறது; மாற்றப்பட்டால் கண்டறியப்படும்.</p></div>
+    <div class="card"><div class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></div><h3>சாவி சர்வருக்குப் போகாது</h3><p>சாவி இணைப்பின் # பகுதியில் உள்ளது. உலாவிகள் அந்தப் பகுதியை எந்த சர்வருக்கும் அனுப்புவதில்லை.</p></div>
+    <div class="card"><div class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>சேமிப்பு இல்லை</h3><p>கோப்பு எந்த சர்வரிலும் தங்குவதில்லை. இணைப்பை மூடினால் பகிர்வு முடிந்துவிடும்.</p></div>
+  </div>
+</section>
+
+<section class="s" id="faq">
+  <h2>அடிக்கடி கேட்கப்படுபவை</h2><p class="sub"></p>
+  <details><summary>இணைப்பை யாரிடம் பகிரலாம்?</summary><p>இணைப்பில் குறியாக்கச் சாவி உள்ளது; இணைப்பு உள்ள யாரும் கோப்பைப் பெற முடியும். எனவே நம்பகமான செயலியில் (WhatsApp, Signal போன்றவை) தேவையானவருக்கு மட்டும் அனுப்புங்கள். இரு பக்கமும் தெரியும் "சரிபார்ப்பு குறியீடு" ஒரே மாதிரி இருந்தால், இருவரும் ஒரே சாவியைப் பயன்படுத்துகிறீர்கள்.</p></details>
+  <details><summary>அதிகபட்ச அளவு என்ன?</summary><p>செயலி வரம்பு வைப்பதில்லை. பெறுபவர் Chrome/Edge (கணினி அல்லது Android) பயன்படுத்தினால் கோப்பு நேரடியாக டிஸ்கில் எழுதப்படும், எனவே 100 GB-க்கு மேலும் சாத்தியம்.</p></details>
+  <details><summary>பக்கத்தை மூடினால் என்ன ஆகும்?</summary><p>அனுப்புபவர் பக்கத்தை மூடினாலோ, இணையம் துண்டிக்கப்பட்டாலோ பரிமாற்றம் நிற்கும். இருவரும் ஆன்லைனில் இருக்க வேண்டும்.</p></details>
+  <details><summary>எல்லாமே குறியாக்கமா?</summary><p>கோப்பு உள்ளடக்கம், பெயர், அளவு, கட்டுப்பாட்டுச் செய்திகள் அனைத்தும் குறியாக்கம் செய்யப்படுகின்றன. இணைப்பை அமைக்க உதவும் சிக்னலிங் சேவை, இணைப்புக்குத் தேவையான தொழில்நுட்பத் தகவல்களை (எ.கா. IP முகவரி) மட்டுமே காண முடியும்; கோப்பையும் சாவியையும் காண முடியாது.</p></details>
+</section>
+</main>
+<footer><div class="w">© Share to Share · நேரடி, குறியாக்கப்பட்ட கோப்புப் பகிர்வு</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var LANG='ta';try{LANG=localStorage.getItem('sts-lang')||'ta'}catch(e){}
+var MAP={"எப்படி": "How it works", "பாதுகாப்பு": "Security", "கேள்விகள்": "FAQ", "தொடங்கு": "Get started", "பெரிய கோப்புகளை": "Send large files", "பாதுகாப்பாக": "securely", ", நேரடியாக அனுப்புங்கள்": ", directly", "வீடியோ, PDF, போட்டோ, ZIP என எந்த கோப்பும் – 100 GB அல்லது அதற்கு மேலும். கணக்கு வேண்டாம், பதிவேற்ற காத்திருப்பு வேண்டாம், சர்வரில் எதுவும் சேமிக்கப்படாது.": "Videos, PDFs, photos, ZIPs – any file, 100 GB or more. No account, no upload wait, nothing stored on any server.", "கோப்பை அனுப்பு": "Send a file", "அளவு வரம்பு இல்லை": "No size limit", "0 சேமிப்பு": "0 storage", "சர்வரில் கோப்பு இல்லை": "No files on servers", "சாதனத்திலேயே குறியாக்கம்": "Encrypted on your device", "அனுப்பு": "Send", "பெறு": "Receive", "பகிர்வு இணைப்பு (சாவியுடன்)": "Share link (includes key)", "நகல்": "Copy", "பகிர்": "Share", "போனில் ஸ்கேன் செய்து பெறலாம்": "Scan with a phone to receive", "இந்தப் பக்கம் கோப்பாகத் திறக்கப்பட்டுள்ளது. அனுப்பவும் பெறவும் https முகவரியில் (GitHub Pages / Netlify) திறக்க வேண்டும்.": "This page was opened as a local file. To send or receive, open it from an https address (GitHub Pages / Netlify).", "கோப்புகளைச் சேர்க்கவும்": "Add files", "தேர்ந்தெடுக்கவும் அல்லது இழுத்து விடவும் · எந்த வகை, எந்த அளவு": "Choose or drag & drop · any type, any size", "அனுப்பும் வரை இந்தப் பக்கத்தை மூடாதீர்கள். இணைப்பில் சாவி உள்ளது – நம்பகமானவர்களுக்கு மட்டும் பகிருங்கள்.": "Keep this page open until the transfer finishes. The link contains the key – share it only with people you trust.", "இணைப்பு அல்லது அணுகல் குறியீடு": "Link or access code", "இணை": "Connect", "கிடைக்கும் கோப்புகள்": "Available files", "அனைத்தையும் பதிவிறக்கு": "Download all", "இந்த உலாவி நேரடியாக டிஸ்கில் சேமிக்காது; பெரிய கோப்புகள் நினைவகத்தில் சேரும். 100 GB வரை பெற கணினி/Android-இல் Chrome அல்லது Edge பயன்படுத்தவும்.": "This browser can't write directly to disk; large files will be held in memory. To receive up to 100 GB, use Chrome or Edge on desktop/Android.", "மூன்றே படிகள்": "Three simple steps", "பதிவு, பதிவேற்றம், காத்திருப்பு எதுவும் இல்லை.": "No sign-up, no upload, no waiting.", "உங்கள் சாதனத்திலிருந்து கோப்புகளைத் தேர்ந்தெடுக்கவும். ஒரு தனிப்பட்ட இணைப்பு உடனே உருவாகும்.": "Select files from your device. A private link is created instantly.", "இணைப்பைப் பகிரவும்": "Share the link", "இணைப்பை பெறுபவருக்கு அனுப்புங்கள். அவர் திறந்தவுடன் நேரடி இணைப்பு அமையும்.": "Send the link to the recipient. A direct connection is made as soon as they open it.", "நேரடியாகப் பெறவும்": "Receive directly", "கோப்பு உங்கள் சாதனத்திலிருந்து அவரது சாதனத்திற்கு நேராகச் செல்கிறது.": "The file goes straight from your device to theirs.", "பாதுகாப்பு – வடிவமைப்பிலேயே": "Security – by design", "கோப்பின் உள்ளடக்கம், பெயர், அளவு – அனைத்தும் குறியாக்கம் செய்யப்பட்டே செல்கின்றன.": "File contents, name and size – everything travels encrypted.", "ஒவ்வொரு 64 KB துண்டும் அனுப்பும் முன் உங்கள் சாதனத்திலேயே குறியாக்கம் செய்யப்படுகிறது; மாற்றப்பட்டால் கண்டறியப்படும்.": "Every 64 KB chunk is encrypted on your own device before it is sent; any tampering is detected.", "சாவி சர்வருக்குப் போகாது": "The key never reaches a server", "சாவி இணைப்பின் # பகுதியில் உள்ளது. உலாவிகள் அந்தப் பகுதியை எந்த சர்வருக்கும் அனுப்புவதில்லை.": "The key sits in the # part of the link. Browsers never send that part to any server.", "சேமிப்பு இல்லை": "No storage", "கோப்பு எந்த சர்வரிலும் தங்குவதில்லை. இணைப்பை மூடினால் பகிர்வு முடிந்துவிடும்.": "Files never rest on any server. Closing the page ends the share.", "அடிக்கடி கேட்கப்படுபவை": "Frequently asked questions", "இணைப்பை யாரிடம் பகிரலாம்?": "Who can I share the link with?", "இணைப்பில் குறியாக்கச் சாவி உள்ளது; இணைப்பு உள்ள யாரும் கோப்பைப் பெற முடியும். எனவே நம்பகமான செயலியில் (WhatsApp, Signal போன்றவை) தேவையானவருக்கு மட்டும் அனுப்புங்கள். இரு பக்கமும் தெரியும் \"சரிபார்ப்பு குறியீடு\" ஒரே மாதிரி இருந்தால், இருவரும் ஒரே சாவியைப் பயன்படுத்துகிறீர்கள்.": "The link contains the encryption key, so anyone who has it can receive the files. Send it only to the intended person through a trusted app (WhatsApp, Signal, etc.). If the \"verification code\" shown on both sides matches, you are both using the same key.", "அதிகபட்ச அளவு என்ன?": "What is the maximum size?", "செயலி வரம்பு வைப்பதில்லை. பெறுபவர் Chrome/Edge (கணினி அல்லது Android) பயன்படுத்தினால் கோப்பு நேரடியாக டிஸ்கில் எழுதப்படும், எனவே 100 GB-க்கு மேலும் சாத்தியம்.": "The app sets no limit. If the recipient uses Chrome/Edge (desktop or Android), the file is written straight to disk, so 100 GB and beyond is possible.", "பக்கத்தை மூடினால் என்ன ஆகும்?": "What if I close the page?", "அனுப்புபவர் பக்கத்தை மூடினாலோ, இணையம் துண்டிக்கப்பட்டாலோ பரிமாற்றம் நிற்கும். இருவரும் ஆன்லைனில் இருக்க வேண்டும்.": "If the sender closes the page or loses internet, the transfer stops. Both people must be online.", "எல்லாமே குறியாக்கமா?": "Is everything encrypted?", "கோப்பு உள்ளடக்கம், பெயர், அளவு, கட்டுப்பாட்டுச் செய்திகள் அனைத்தும் குறியாக்கம் செய்யப்படுகின்றன. இணைப்பை அமைக்க உதவும் சிக்னலிங் சேவை, இணைப்புக்குத் தேவையான தொழில்நுட்பத் தகவல்களை (எ.கா. IP முகவரி) மட்டுமே காண முடியும்; கோப்பையும் சாவியையும் காண முடியாது.": "File contents, names, sizes and control messages are all encrypted. The signaling service that helps set up the connection can only see technical details (such as IP addresses) – never the files or the key.", "© Share to Share · நேரடி, குறியாக்கப்பட்ட கோப்புப் பகிர்வு": "© Share to Share · Direct, encrypted file sharing"},PH={"உருவாக்குகிறது…": "Generating…", "இணைப்பை ஒட்டவும்…": "Paste the link…"},PUT=[];
+function tx(ta,en){return LANG==='en'?en:ta}
+function T(ta,en){return [ta,en]}
+function put(e,p){if(!e._q){e._q=1;PUT.push(e)}e._p=p;e.textContent=p[LANG==='en'?1:0]}
+function setSt(id,p,c){var e=$(id);put(e,p);e.className='st'+(c?' '+c:'')}
+var TN=[];
+(function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+ while((n=w.nextNode())){if(n.parentNode.nodeName==='SCRIPT')continue;var k=n.nodeValue.trim();
+  if(MAP[k]){var m=n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);TN.push({n:n,ta:n.nodeValue,en:m[1]+MAP[k]+m[2]})}}})();
+var PE=[];document.querySelectorAll('[placeholder]').forEach(function(e){var t=e.getAttribute('placeholder');PE.push({e:e,ta:t,en:PH[t]||t})});
+var TA_TITLE=document.title,TA_DESC=document.querySelector('meta[name=description]').content;
+function applyLang(){
+  var en=LANG==='en';
+  TN.forEach(function(o){o.n.nodeValue=en?o.en:o.ta});
+  PE.forEach(function(o){o.e.setAttribute('placeholder',en?o.en:o.ta)});
+  PUT.forEach(function(e){e.textContent=e._p[en?1:0]});
+  document.documentElement.lang=en?'en':'ta';
+  document.title=en?"Share to Share \u2013 Secure file sharing":TA_TITLE;
+  document.querySelector('meta[name=description]').content=en?"Share to Share – send 100 GB+ files directly with end-to-end encryption. No account needed.":TA_DESC;
+  $('lang').textContent=en?'தமிழ்':'English';
+  if(files)renderS();if(list&&list.length)renderR();
+}
+$('lang').onclick=function(){LANG=LANG==='en'?'ta':'en';try{localStorage.setItem('sts-lang',LANG)}catch(e){}applyLang()};
+var CH=65536,FLY=32*1048576,ACK=8*1048576,enc=new TextEncoder(),dec=new TextDecoder(),CTL=new Uint8Array([0]);
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function sz(n){var u=['B','KB','MB','GB','TB'],i=0;while(n>=1024&&i<4){n/=1024;i++}return (i?n.toFixed(i>2?2:1):n)+' '+u[i]}
+function ext(n){var e=(n.split('.').pop()||'').slice(0,4).toUpperCase();return n.indexOf('.')>0&&e?e:'FILE'}
+function row(f,extra){
+  var r=document.createElement('div');r.className='f';
+  var x=document.createElement('div');x.className='ext';x.textContent=ext(f.name);
+  var n=document.createElement('div');n.className='n';
+  var t=document.createElement('div');t.textContent=f.name;
+  var m=document.createElement('div');m.className='m';m.textContent=sz(f.size);
+  n.appendChild(t);n.appendChild(m);r.appendChild(x);r.appendChild(n);
+  return {r:r,n:n,m:m};
+}
+/* ---- crypto ---- */
+function b64u(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+var KEY=null;
+async function setKey(raw){KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+  var h=new Uint8Array(await crypto.subtle.digest('SHA-256',raw));var hx=Array.prototype.slice.call(h,0,4).map(function(b){return ('0'+b.toString(16)).slice(-2)}).join(' ').toUpperCase();return T('சரிபார்ப்பு குறியீடு: '+hx,'Verification code: '+hx)}
+async function seal(type,plain,aad){
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv,additionalData:aad},KEY,plain));
+  var o=new Uint8Array(13+ct.length);o[0]=type;o.set(iv,1);o.set(ct,13);return o.buffer}
+function open(buf,aad){var u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(1,13),additionalData:aad},KEY,u.slice(13))}
+function dAad(id,n){var a=new Uint8Array(13),v=new DataView(a.buffer);a[0]=1;v.setUint32(1,id);v.setUint32(5,Math.floor(n/4294967296));v.setUint32(9,n>>>0);return a}
+async function ctl(c,o){c.send(await seal(0,enc.encode(JSON.stringify(o)),CTL))}
+function rid(n){var b=crypto.getRandomValues(new Uint8Array(n)),a='abcdefghijklmnopqrstuvwxyz234567',s='';for(var i=0;i<n;i++)s+=a[b[i]%32];return s}
+
+var peer=null,wl=null;
+async function awake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('on',x===b)});
+  var s=b.dataset.tab==='send';$('pSend').classList.toggle('hide',!s);$('pRecv').classList.toggle('hide',s);
+  if(s)host()}});
+
+/* ---- sender ---- */
+var files=[],conns=[],fid=0;
+function drawQR(u){var q=$('qr');if(!window.QRCode||!/^https?:/.test(u))return;q.textContent='';try{new QRCode(q,{text:u,width:148,height:148,colorDark:'#0a0e1a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});q.classList.remove('hide');$('qrl').classList.remove('hide')}catch(e){}}
+async function host(){
+  if(peer)return;
+  var raw=crypto.getRandomValues(new Uint8Array(32)),pid=rid(10);
+  put($('fp'),await setKey(raw));
+  peer=new Peer('sts'+pid);
+  peer.on('open',function(){var lk=location.origin+location.pathname+'#'+pid+'.'+b64u(raw);$('link').value=lk;drawQR(lk);setSt('sst',T('பெறுநருக்காகக் காத்திருக்கிறது…','Waiting for the recipient…'));awake()});
+  peer.on('error',function(e){if(e.type==='unavailable-id'){try{peer.destroy()}catch(x){}peer=null;host()}else setSt('sst',T('இணைப்புப் பிழை: '+e.type,'Connection error: '+e.type),'er')});
+  peer.on('connection',function(c){
+    c._rq=Promise.resolve();c._ok=false;
+    c.on('data',function(d){c._rq=c._rq.then(function(){return onS(c,d)}).catch(function(){if(!c._ok)c.close()})});
+    c.on('close',function(){conns=conns.filter(function(x){return x!==c});setSt('sst',conns.length?T('இணைந்த பெறுநர்கள்: '+conns.length,'Connected recipients: '+conns.length):T('பெறுநருக்காகக் காத்திருக்கிறது…','Waiting for the recipient…'),conns.length?'ok':'')});
+  });
+}
+function sendList(c){return ctl(c,{t:'list',files:files.map(function(f){return {id:f.id,name:f.name,size:f.size}})})}
+function renderS(){
+  var L=$('flist');L.textContent='';
+  files.forEach(function(f){
+    var o=row(f);f.mEl=o.m;
+    var b=document.createElement('button');b.className='sm';b.textContent=tx('நீக்கு','Remove');
+    b.onclick=function(){files=files.filter(function(x){return x!==f});renderS();conns.forEach(sendList)};
+    o.r.appendChild(b);L.appendChild(o.r);
+  });
+}
+function addFiles(fl){for(var i=0;i<fl.length;i++)files.push({id:++fid,name:fl[i].name,size:fl[i].size,file:fl[i]});renderS();conns.forEach(sendList)}
+$('drop').onclick=function(){$('pick').click()};
+$('pick').onchange=function(){addFiles(this.files);this.value=''};
+['dragenter','dragover'].forEach(function(n){$('drop').addEventListener(n,function(e){e.preventDefault();this.classList.add('on')})});
+['dragleave','drop'].forEach(function(n){$('drop').addEventListener(n,function(e){e.preventDefault();this.classList.remove('on')})});
+$('drop').addEventListener('drop',function(e){if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
+$('copy').onclick=function(){var v=$('link').value;if(!v)return;try{navigator.clipboard.writeText(v).then(function(){put($('copy'),T('நகலானது ✓','Copied ✓'));setTimeout(function(){put($('copy'),T('நகல்','Copy'))},2000)})}catch(e){$('link').select()}};
+if(navigator.share){$('share').classList.remove('hide');$('share').onclick=function(){navigator.share({title:'Share to Share',text:tx('கோப்புகளைப் பெற இந்த இணைப்பைத் திறக்கவும்','Open this link to receive the files'),url:$('link').value}).catch(function(){})}}
+
+async function onS(c,d){
+  if(!(d instanceof ArrayBuffer)||new Uint8Array(d)[0]!==0)return;
+  var m=JSON.parse(dec.decode(await open(d,CTL)));
+  if(!c._ok){c._ok=true;conns.push(c);setSt('sst',T('இணைந்த பெறுநர்கள்: '+conns.length+' · குறியாக்கம் சரிபார்க்கப்பட்டது','Connected recipients: '+conns.length+' · encryption verified'),'ok')}
+  if(m.t==='hello')await sendList(c);
+  else if(m.t==='ack')c._acked=m.n;
+  else if(m.t==='get')sendFile(c,m.id);
+}
+async function sendFile(c,id){
+  var f=files.filter(function(x){return x.id===id})[0];if(!f)return;
+  var sent=0,n=0,t0=Date.now();c._acked=0;var dc=c.dataChannel;
+  try{
+    for(var o=0;o<f.size;o+=CH){
+      var buf=await f.file.slice(o,o+CH).arrayBuffer();
+      var ct=await seal(1,buf,dAad(id,n++));
+      while(dc.bufferedAmount>4*1048576||sent-c._acked>FLY){await sleep(15);if(!c.open)return}
+      c.send(ct);sent+=buf.byteLength;
+      if(f.mEl&&(n%16===0||sent===f.size))f.mEl.textContent=Math.floor(sent/f.size*100)+'% · '+sz(sent/((Date.now()-t0)/1000||1))+'/s';
+    }
+    await ctl(c,{t:'end',id:id});
+    if(f.mEl)f.mEl.textContent=sz(f.size)+tx(' · அனுப்பப்பட்டது ✓',' · sent ✓');
+  }catch(e){if(f.mEl)f.mEl.textContent=tx('பிழை: அனுப்ப முடியவில்லை','Error: could not send')}
+}
+
+/* ---- receiver ---- */
+var rp=null,conn=null,list=[],cur=null,hasPicker=!!window.showSaveFilePicker;
+function parse(s){var m=(s||'').match(/([a-z2-7]{10})\.([A-Za-z0-9_-]{43})/);return m?{pid:m[1],key:m[2]}:null}
+async function join(p){
+  setSt('rst',T('இணைக்கிறது…','Connecting…'));$('conn').disabled=true;
+  try{put($('rfp'),await setKey(unb(p.key)))}catch(e){setSt('rst',T('அணுகல் குறியீடு தவறு','Invalid access code'),'er');$('conn').disabled=false;return}
+  if(rp){try{rp.destroy()}catch(e){}}
+  rp=new Peer();
+  var to=setTimeout(function(){setSt('rst',T('இணைக்க முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்; அனுப்புபவர் பக்கம் திறந்திருக்க வேண்டும்.','Could not connect. Check the link; the sender must keep their page open.'),'er');$('conn').disabled=false},15000);
+  rp.on('open',function(){
+    conn=rp.connect('sts'+p.pid,{serialization:'raw',reliable:true});conn._rq=Promise.resolve();
+    conn.on('open',function(){ctl(conn,{t:'hello'})});
+    conn.on('data',function(d){conn._rq=conn._rq.then(function(){return onR(d)}).catch(function(){setSt('rst',T('குறியாக்கச் சரிபார்ப்பு தோல்வி','Encryption check failed'),'er');if(cur&&cur.done)cur.done()})});
+    conn.on('close',function(){clearTimeout(to);$('conn').disabled=false;setSt('rst',T('இணைப்பு முடிந்தது அல்லது மறுக்கப்பட்டது (சாவி தவறாக இருக்கலாம்)','Connection ended or was refused (the key may be wrong)'),'er');if(cur&&cur.done)cur.done()});
+  });
+  rp.on('error',function(e){clearTimeout(to);$('conn').disabled=false;setSt('rst',e.type==='peer-unavailable'?T('அனுப்புபவர் ஆஃப்லைன் அல்லது இணைப்பு தவறு','Sender is offline or the link is wrong'):T('பிழை: '+e.type,'Error: '+e.type),'er')});
+  window._to=to;
+}
+$('conn').onclick=function(){var p=parse($('ci').value);if(p)join(p);else setSt('rst',T('சரியான இணைப்பை ஒட்டவும்','Paste a valid link'),'er')};
+$('ci').onkeydown=function(e){if(e.key==='Enter')$('conn').click()};
+function renderR(){
+  clearTimeout(window._to);setSt('rst',T('இணைந்தது · குறியாக்கம் செயலில் ✓','Connected · encryption active ✓'),'ok');$('join').classList.add('hide');$('rbox').classList.remove('hide');
+  if(!hasPicker)$('memnote').classList.remove('hide');
+  var L=$('rlist');L.textContent='';
+  list.forEach(function(f){
+    var o=row(f);f.mEl=o.m;
+    var pb=document.createElement('div');pb.className='pb';var pi=document.createElement('i');pb.appendChild(pi);f.pEl=pi;o.n.appendChild(pb);
+    var b=document.createElement('button');b.className='sm';b.textContent=tx('பதிவிறக்கு','Download');
+    b.onclick=function(){dl(f,null).catch(function(){})};
+    o.r.appendChild(b);L.appendChild(o.r);
+  });
+}
+function safe(n){return n.replace(/[\\\/:*?"<>|]/g,'_')}
+async function dl(f,dir){
+  if(cur)return;var w=null,parts=null;
+  try{
+    if(dir){var fh=await dir.getFileHandle(safe(f.name),{create:true});w=await fh.createWritable()}
+    else if(hasPicker){var h=await window.showSaveFilePicker({suggestedName:f.name});w=await h.createWritable()}
+    else parts=[];
+  }catch(e){return}
+  awake();
+  await new Promise(function(res){cur={f:f,got:0,n:0,acked:0,w:w,parts:parts,t0:Date.now(),done:res};ctl(conn,{t:'get',id:f.id})});
+  cur=null;
+}
+function prog(c){
+  var f=c.f,p=f.size?Math.floor(c.got/f.size*100):100,s=c.got/((Date.now()-c.t0)/1000||1);
+  f.pEl.style.width=p+'%';f.mEl.textContent=p+'% · '+sz(c.got)+' / '+sz(f.size)+' · '+sz(s)+'/s · ~'+Math.max(1,Math.ceil((f.size-c.got)/s/60))+tx(' நிமி',' min');
+}
+async function onR(d){
+  var u=new Uint8Array(d);
+  if(u[0]===0){
+    var m=JSON.parse(dec.decode(await open(d,CTL)));
+    if(m.t==='list'){list=m.files;renderR()}
+    else if(m.t==='end'&&cur&&cur.f.id===m.id){
+      var c=cur;
+      if(c.w)await c.w.close();
+      else{var url=URL.createObjectURL(new Blob(c.parts));var a=document.createElement('a');a.href=url;a.download=safe(c.f.name);document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000)}
+      c.f.pEl.style.width='100%';c.f.mEl.textContent=sz(c.f.size)+tx(' · முடிந்தது ✓',' · done ✓');c.done();
+    }
+  }else if(u[0]===1&&cur){
+    var c2=cur,p=await open(d,dAad(c2.f.id,c2.n++));
+    if(c2.w)await c2.w.write(p);else c2.parts.push(p);
+    c2.got+=p.byteLength;
+    if(c2.got-c2.acked>=ACK){c2.acked=c2.got;await ctl(conn,{t:'ack',n:c2.got})}
+    if(c2.n%16===0)prog(c2);
+  }
+}
+$('all').onclick=async function(){
+  var dir=null;if(window.showDirectoryPicker){try{dir=await window.showDirectoryPicker({mode:'readwrite'})}catch(e){return}}
+  for(var i=0;i<list.length;i++)await dl(list[i],dir);
+};
+
+applyLang();
+if(!(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))$('warn').classList.remove('hide');
+var hs=parse(location.hash);
+if(hs){document.querySelector('[data-tab=recv]').click();$('ci').value=location.hash.slice(1);join(hs)}
+else host();
+window.addEventListener('beforeunload',function(e){if(conns.length||cur){e.preventDefault();e.returnValue=''}});
+})();
+</script>
+</body>
+</html>
